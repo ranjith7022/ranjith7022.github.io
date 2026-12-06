@@ -12,7 +12,7 @@ const FILES: Record<string, string> = {
   experience:
     "Aug 2025 - Present: Infosys for Microsoft — Copilot Studio Kit. 2025: Central Bank — D365 onboarding + Customer Insights. 2022-2024: TCS for Humana — D365 customization + integrations.",
   skills:
-    "microsoft: d365, power platform, copilot studio, power automate, customer insights, power bi, canvas apps | engineering: react, javascript, c#, python, sql | data-ml: numpy, pandas, scikit-learn, seaborn, nltk",
+    "power-platform: copilot studio, code apps, dataverse + plugins, power automate, d365, customer insights | ai-agents: copilot studio kit, agent testing, declarative agents, direct line | engineering: typescript, react, c#, python, sql, kql | alm-ops: pac cli, pipelines, azure devops, app insights",
   certs: "PL-400, PL-500, MB-910. Education: B.Tech, Rajalakshmi Engineering College, CGPA 8.7.",
   contact:
     "email mailranjith7022@gmail.com | linkedin /in/ranjith-kumar-m-739505154 | github /ranjith7022 | chennai, tn",
