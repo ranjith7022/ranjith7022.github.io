@@ -53,48 +53,62 @@ const experience = [
 
 const skillColumns: { name: string; items: string[] }[] = [
   {
-    name: "microsoft",
+    name: "power-platform",
     items: [
-      "dynamics-365",
-      "power-platform",
       "copilot-studio",
+      "power-apps-code-apps",
+      "dataverse",
+      "dataverse-plugins",
       "power-automate",
+      "model-driven-apps",
+      "canvas-apps",
+      "dynamics-365",
       "customer-insights",
       "power-bi",
-      "canvas-apps",
-      "dataverse",
-      "power-apps-code-apps",
+    ],
+  },
+  {
+    name: "ai-agents",
+    items: [
+      "copilot-studio-kit",
+      "agent-testing",
+      "agent-analytics",
+      "declarative-agents",
+      "direct-line",
+      "adaptive-cards",
+      "mcp-servers",
     ],
   },
   {
     name: "engineering",
     items: [
-      "react",
-      "javascript",
       "typescript",
+      "react",
       "c#",
+      "javascript",
       "python",
       "sql",
+      "kql",
+      "odata-web-api",
       "vite",
       "tailwind-css",
       "shadcn-ui",
-      "react-router",
-      "zustand",
       "tanstack-query",
-      "tanstack-table",
+      "zustand",
+      "pandas",
+      "scikit-learn",
     ],
   },
   {
-    name: "data-ml",
-    items: ["numpy", "pandas", "scikit-learn", "seaborn", "nltk"],
-  },
-  {
-    name: "delivery",
+    name: "alm-ops",
     items: [
-      "workflow-automation",
-      "data-integration",
-      "audience-segmentation",
-      "linux-fundamentals",
+      "pac-cli",
+      "solutions-alm",
+      "power-platform-pipelines",
+      "azure-devops",
+      "github",
+      "app-insights",
+      "entra-id",
       "governance",
     ],
   },
@@ -192,7 +206,7 @@ export default function HomePage() {
                   <b>3</b> microsoft certs
                 </span>
                 <span>
-                  stack: <b>copilot studio, power platform, c#, dataverse</b>
+                  stack: <b>copilot studio, code apps, dataverse, typescript, c#</b>
                 </span>
               </div>
             </div>
