@@ -18,11 +18,6 @@ const FILES: Record<string, string> = {
     "email mailranjith7022@gmail.com | linkedin /in/ranjith-kumar-m-739505154 | github /ranjith7022 | chennai, tn",
 };
 
-function scrollTo(id: string) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 const COMMANDS = [
   "help",
   "ls",
@@ -30,6 +25,7 @@ const COMMANDS = [
   "about",
   "experience",
   "skills",
+  "credentials",
   "contact",
   "resume",
   "whoami",
@@ -38,11 +34,12 @@ const COMMANDS = [
   "echo",
   "theme",
   "clear",
+  "exit",
 ];
 
 const SUGGESTIONS = ["help", "ls", "cat about", "social", "resume"];
 
-export function CommandPrompt() {
+export function CommandPrompt({ onClose }: { onClose: () => void }) {
   const { theme, setTheme } = useTheme();
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
@@ -89,8 +86,8 @@ export function CommandPrompt() {
             available commands:
             <br />
             <span className="muted">
-              help, ls, cat &lt;file&gt;, about, experience, skills, contact, resume, whoami,
-              social, date, echo &lt;text&gt;, theme &lt;dark|light|system&gt;, clear
+              help, ls, cat &lt;file&gt;, about, experience, skills, credentials, contact, resume,
+              whoami, social, date, echo &lt;text&gt;, theme &lt;dark|light|system&gt;, clear, exit
             </span>
           </div>,
         );
@@ -113,7 +110,8 @@ export function CommandPrompt() {
           openResume();
           break;
         }
-        const f = FILES[name.replace(/\.(md|txt)$/, "")];
+        const file = name.replace(/\.(md|txt)$/, "");
+        const f = Object.hasOwn(FILES, file) && FILES[file];
         if (f) push(<div>{f}</div>);
         else push(<div className="err">cat: {arg}: no such file</div>);
         break;
@@ -122,23 +120,18 @@ export function CommandPrompt() {
         openResume();
         break;
       case "about":
-        push(<div>opening about…</div>);
-        scrollTo("about");
-        break;
       case "experience":
       case "exp":
-        push(<div>opening experience…</div>);
-        scrollTo("experience");
-        break;
       case "skills":
-        push(<div>opening skills…</div>);
-        scrollTo("skills");
-        break;
+      case "credentials":
       case "contact":
-      case "hire":
-        push(<div>opening contact…</div>);
-        scrollTo("contact");
+      case "hire": {
+        const id = cmd === "exp" ? "experience" : cmd === "hire" ? "contact" : cmd;
+        onClose();
+        window.location.hash = id;
+        document.getElementById(id)?.scrollIntoView();
         break;
+      }
       case "whoami":
         push(<div>Ranjith Kumar M — Dynamics 365 &amp; Power Platform developer</div>);
         break;
@@ -179,8 +172,7 @@ export function CommandPrompt() {
         );
         break;
       case "exit":
-        push(<div className="muted">logout</div>);
-        push(<div className="muted">connection closed.</div>);
+        onClose();
         break;
       default:
         push(<div className="err">{cmd}: command not found. type `help`.</div>);
@@ -188,13 +180,14 @@ export function CommandPrompt() {
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Tab" && value.trim() && !value.includes(" ")) {
+    if (e.key === "Tab" && !e.shiftKey && value.trim() && !value.includes(" ")) {
       const matches = COMMANDS.filter((c) => c.startsWith(value.trim()));
-      if (matches.length === 0) return;
+      if (matches.length !== 1) return;
       e.preventDefault();
-      if (matches.length === 1) setValue(`${matches[0]} `);
-      else push(<div className="muted">{matches.join("  ")}</div>);
+      setValue(`${matches[0]} `);
     } else if (e.key === "Enter") {
+      // Closing the dialog returns focus to the launcher before Enter's default action.
+      e.preventDefault();
       run(value);
       setValue("");
     } else if (e.key === "ArrowUp") {
