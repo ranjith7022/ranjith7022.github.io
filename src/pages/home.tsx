@@ -1,14 +1,14 @@
-import {
-  IconArrowUp,
-  IconArrowUpRight,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconDownload,
-  IconMapPin,
-  IconPlus,
-} from "@tabler/icons-react";
+import IconArrowUp from "@tabler/icons-react/icons/IconArrowUp";
+import IconArrowUpRight from "@tabler/icons-react/icons/IconArrowUpRight";
+import IconBrandGithub from "@tabler/icons-react/icons/IconBrandGithub";
+import IconBrandLinkedin from "@tabler/icons-react/icons/IconBrandLinkedin";
+import IconDownload from "@tabler/icons-react/icons/IconDownload";
+import IconMapPin from "@tabler/icons-react/icons/IconMapPin";
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import { Header } from "@/components/header";
 import { careerYears } from "@/lib/career";
+
+const currentYear = new Date().getFullYear();
 
 const jobs = [
   {
@@ -222,7 +222,7 @@ export default function HomePage() {
         </div>
       </main>
       <footer className="wrap">
-        <span>© {new Date().getFullYear()} Ranjith Kumar M</span>
+        <span>© {currentYear} Ranjith Kumar M</span>
         <a href="#home">
           Back to top <IconArrowUp size={16} />
         </a>

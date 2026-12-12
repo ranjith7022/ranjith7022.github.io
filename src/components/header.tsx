@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { IconMenu2, IconMoon, IconSun, IconTerminal, IconX } from "@tabler/icons-react";
+import IconMenu2 from "@tabler/icons-react/icons/IconMenu2";
+import IconMoon from "@tabler/icons-react/icons/IconMoon";
+import IconSun from "@tabler/icons-react/icons/IconSun";
+import IconTerminal from "@tabler/icons-react/icons/IconTerminal";
+import IconX from "@tabler/icons-react/icons/IconX";
 import { CommandPrompt } from "@/components/command-prompt";
 import { useTheme } from "@/hooks/use-theme";
 
