@@ -28,7 +28,9 @@ describe("App", () => {
     const html = renderToString(<App />);
     const intro = html.slice(html.indexOf('<section id="about"'), html.indexOf("</section>"));
     expect(intro).toContain('href="mailto:mailranjith7022@gmail.com"');
-    expect(intro).toContain('href="/Ranjith-Kumar-Resume.pdf"');
-    expect(intro).toContain("download");
+    expect(intro).toContain('href="/Ranjith-Kumar-Resume.pdf" target="_blank"');
+    expect(intro).toContain("View resume");
+    expect(intro).toContain('href="/Ranjith-Kumar-Resume.pdf" download');
+    expect(intro).toContain('aria-label="Download resume"');
   });
 });

@@ -6,6 +6,7 @@ import IconTerminal from "@tabler/icons-react/icons/IconTerminal";
 import IconX from "@tabler/icons-react/icons/IconX";
 import { CommandPrompt } from "@/components/command-prompt";
 import { useTheme } from "@/hooks/use-theme";
+import { openTerminal, terminalId } from "@/lib/terminal";
 
 const sections = ["About", "Experience", "Skills", "Credentials", "Contact"];
 
@@ -42,12 +43,6 @@ export function Header() {
       window.removeEventListener("hashchange", update);
     };
   }, []);
-
-  function openTerminal() {
-    setExpanded(false);
-    dialog.current?.showModal();
-    dialog.current?.querySelector("input")?.focus();
-  }
 
   return (
     <header
@@ -97,7 +92,14 @@ export function Header() {
           ))}
         </nav>
         <div className="tools">
-          <button className="terminal-button" onClick={openTerminal} aria-haspopup="dialog">
+          <button
+            className="terminal-button"
+            onClick={() => {
+              setExpanded(false);
+              openTerminal();
+            }}
+            aria-haspopup="dialog"
+          >
             <IconTerminal size={19} stroke={2.4} />
             Terminal
           </button>
@@ -115,6 +117,7 @@ export function Header() {
       </div>
       <dialog
         ref={dialog}
+        id={terminalId}
         aria-labelledby="terminal-title"
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
